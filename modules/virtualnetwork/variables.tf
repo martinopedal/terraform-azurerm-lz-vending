@@ -55,6 +55,7 @@ variable "virtual_networks" {
             }
           )
         ))
+        ignore_route_table_changes = optional(bool, false)
       }
     )), {})
 
@@ -155,6 +156,7 @@ DNS. [optional - default empty list]
     - `name` - The name of the delegation.
     - `service_delegation` - An object with the following fields:
       - `name` - The name of the service delegation.
+  - `ignore_route_table_changes` - (Optional) When `true`, the subnet is managed via an alternate `azapi_resource` whose `lifecycle.ignore_changes` includes `body.properties.routeTable`. This lets an external controller (Azure Virtual Network Manager routing configurations in `ManagedOnly` mode, or a Policy `deployIfNotExists` route-table assignment) own the route-table association without Terraform stripping it on subsequent `apply` operations against unrelated subnet attributes. Defaults to `false`. Requires `Azure/avm-res-network-virtualnetwork/azurerm >= X.Y.Z`.
 
 ### Hub network peering values
 
